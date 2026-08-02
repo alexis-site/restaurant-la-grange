@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant La Grange - Bozouls | Gastronomie & Terroir Aveyronnais</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #8C2D19; /* Warm Terracotta / Wine red */
+            --primary-dark: #5C1D0F;
+            --accent: #D4A359; /* Warm Gold */
+            --accent-light: #F4E8D3;
+            --bg-dark: #1C1917; /* Deep warm slate/charcoal */
+            --bg-card: #262220;
+            --bg-light: #FAF7F2; /* Soft cream */
+            --text-main: #2C2623;
+            --text-muted: #786C66;
+            --text-light: #F5F2EB;
+            --border: #E5DEC9;
+            --shadow: 0 12px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, .font-serif {
+            font-family: 'Cinzel', serif;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(28, 25, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 163, 89, 0.2);
+        }
+
+        header.scrolled {
+            background: rgba(28, 25, 23, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .logo-subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-reserve {
+            background-color: var(--primary);
+            color: #fff !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 4px;
+            font-weight: 600 !important;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-reserve::after {
+            display: none !important;
+        }
+
+        .btn-reserve:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(28, 25, 23, 0.85)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 163, 89, 0.4);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p.tagline {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            color: #E2DCD5;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background-color: #fff;
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--bg-dark);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0.8rem auto 0 auto;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 0.8rem;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background-color: #fff;
+        }
+
+        .about-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--bg-dark);
+            color: var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image-badge span.num {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-image-badge span.txt {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .features-list i {
+            color: var(--accent);
+            background: rgba(212, 163, 89, 0.15);
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            background-color: var(--bg-light);
+            position: relative;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.6rem;
+        }
+
+        .menu-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+        }
+
+        .menu-card-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .menu-card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        /* HIGHLIGHT SPECIALTY BANNER */
+        .specialty-banner {
+            max-width: 1100px;
+            margin: 4rem auto 0 auto;
+            background: linear-gradient(rgba(28, 25, 23, 0.9), rgba(28, 25, 23, 0.9)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop') center/cover;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            border: 1px solid var(--accent);
+        }
+
+        .specialty-text h3 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .specialty-text p {
+            color: #DDD;
+            max-width: 600px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* REVIEWS SECTION */
+        .reviews {
+            background-color: #fff;
+        }
+
+        .rating-summary {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--border);
+        }
+
+        .big-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--bg-dark);
+            line-height: 1;
+            font-family: 'Cinzel', serif;
+        }
+
+        .stars-gold {
+            color: #F59E0B;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .reviews-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--bg-dark);
+        }
+
+        .author-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .review-body {
+            font-size: 0.92rem;
+            color: #4A4440;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        /* INFO & CONTACT SECTION */
+        .info-contact {
+            background-color: var(--bg-dark);
+            color: #fff;
+        }
+
+        .info-contact .section-header h2 {
+            color: #fff;
+        }
+
+        .info-contact .section-header p {
+            color: #A39993;
+        }
+
+        .contact-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 163, 89, 0.2);
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .info-item div h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #fff;
+        }
+
+        .info-item div p {
+            color: #B0A6A0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .hours-table td {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.95rem;
+            color: #B0A6A0;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .hours-table tr.today td {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .services-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #D6CFC9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag.active {
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            color: #4ADE80;
+        }
+
+        .tag.inactive {
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: #F87171;
+            opacity: 0.7;
+        }
+
+        /* MAP PLACEHOLDER CONTAINER */
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            position: relative;
+            background: #332D29;
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #12100E;
+            color: #786C66;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* MODAL RESERVATION */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: modalUp 0.3s ease;
+        }
+
+        @keyframes modalUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: var(--bg-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .specialty-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--accent);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-title">LA GRANGE</span>
+                <span class="logo-subtitle">BOZOULS • AVEYRON</span>
+            </a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact & Horaires</a></li>
+                <li><a href="#reservation" class="btn-reserve" onclick="openModal()">Réserver</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <span class="stars"><i class="fas fa-star"></i> 4.6 / 5</span>
+                <span>• 234 avis Google</span>
+            </div>
+            <h1>RESTAURANT LA GRANGE</h1>
+            <p class="tagline">Une cuisine généreuse et raffinée au cœur du terroir Aveyronnais. Spécialités régionales, aligot traditionnel et viandes d'exception.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Découvrir le Menu</a>
+                <a href="#reservation" class="btn btn-outline" onclick="openModal()">Réserver une Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="apropos" class="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="subtitle">Bienvenue chez vous</p>
+                <h3>L'authenticité et le goût des bonnes choses</h3>
+                <p>Niché au cœur du charmant village de Bozouls, le Restaurant <strong>La Grange</strong> vous accueille dans une atmosphère chaleureuse et cosy. Notre équipe passionnée vous propose une expérience gourmande mettant en valeur les trésors de notre terroir.</p>
+                <p>Du célèbre aligot filé à la minute à nos pièces de viande sélectionnées avec soin, chaque plat est préparé avec des produits frais, locaux et de saison. Que ce soit pour un déjeuner convivial ou un dîner intimiste, nous mettons tout en œuvre pour vous faire passer un moment inoubliable.</p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Produits locaux & frais</li>
+                    <li><i class="fas fa-fire"></i> Spécialités Aveyronnaises</li>
+                    <li><i class="fas fa-wine-glass-alt"></i> Cadre chaleureux & cosy</li>
+                    <li><i class="fas fa-smile"></i> Service attentionné</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Intérieur du restaurant La Grange">
+                <div class="about-image-badge">
+                    <span class="num">30-40€</span>
+                    <span class="txt">Prix moyen / pers.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <p class="subtitle">La Carte du Moment</p>
+            <h2>Nos Délices & Spécialités</h2>
+            <p>Une cuisine élaborée au fil des saisons avec passion</p>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tout le menu</button>
+            <button class="tab-btn" onclick="filterMenu('plats')">Plats Signature</button>
+            <button class="tab-btn" onclick="filterMenu('viandes')">Viandes & Poissons</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card" data-category="plats">
+                <div class="menu-card-img">
+                    <span class="popular-badge">Incontournable</span>
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Effiloché de bœuf et Aligot">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Effiloché de Bœuf Cuisson Lente Et Aligot</h4>
+                        <span class="menu-card-price">26 €</span>
+                    </div>
+                    <p class="menu-card-desc">Bœuf braisé 7 heures au jus corsé, accompagné du traditionnel Aligot de l'Aubrac filé avec soin.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card" data-category="plats">
+                <div class="menu-card-img">
+                    <span class="popular-badge">Populaire</span>
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="Burger au Laguiole">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Burger Au Laguiole & Frites</h4>
+                        <span class="menu-card-price">21 €</span>
+                    </div>
+                    <p class="menu-card-desc">Steak haché de bœuf local, fromage Laguiole AOP fondu, oignons confits, sauce maison et frites fraîches.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card" data-category="viandes">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" alt="Faux Filet">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Faux Filet Maturé</h4>
+                        <span class="menu-card-price">25 €</span>
+                    </div>
+                    <p class="menu-card-desc">Belle pièce de viande grillée selon votre convenance, beurre maître d'hôtel et garniture au choix.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card" data-category="viandes">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Côte de Cochon">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Côte de Cochon Jus Corsé</h4>
+                        <span class="menu-card-price">23 €</span>
+                    </div>
+                    <p class="menu-card-desc">Cochon du terroir poêlé, réduction au thym sauvage et purée de pommes de terre rôties.</p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-card" data-category="viandes">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=600&auto=format&fit=crop" alt="Bar entier">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Bar Entier & Déclinaisons de Carottes</h4>
+                        <span class="menu-card-price">27 €</span>
+                    </div>
+                    <p class="menu-card-desc">Bar rôti au four, mousseline de carottes au cumin, carottes fanes glacées et beurre blanc citrus.</p>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-card" data-category="viandes">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop" alt="Côtelettes d'agneau">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Côtelettes d'Agneau</h4>
+                        <span class="menu-card-price">24 €</span>
+                    </div>
+                    <p class="menu-card-desc">Agneau de l'Aveyron grillé aux herbes de Provence, jus d'agneau ail doux et légumes poêlés.</p>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="menu-card" data-category="desserts">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop" alt="Tarte au chocolat">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Tarte Au Chocolat Mit Vanilleeis</h4>
+                        <span class="menu-card-price">9 €</span>
+                    </div>
+                    <p class="menu-card-desc">Tartelette chocolat noir grand cru, servie avec sa boule de glace artisanale à la vanille de Madagascar.</p>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="menu-card" data-category="desserts">
+                <div class="menu-card-img">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=600&auto=format&fit=crop" alt="Cookie Maison">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h4 class="menu-card-title">Cookie Maison Tiède</h4>
+                        <span class="menu-card-price">8 €</span>
+                    </div>
+                    <p class="menu-card-desc">Cookie aux pépites de chocolat et noisettes torréfiées, cœur fondant et caramel au beurre salé.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="specialty-banner">
+            <div class="specialty-text">
+                <h3>Formule Déjeuner & Pauses</h3>
+                <p>Découvrez aussi nos propositions de la semaine et notre formule <strong>Pause Petit Déjeuner</strong> pour bien commencer la journée à Bozouls.</p>
+            </div>
+            <a href="#reservation" class="btn btn-primary" onclick="openModal()">Réserver une table</a>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="avis" class="reviews">
+        <div class="section-header">
+            <p class="subtitle">Ce que disent nos clients</p>
+            <h2>Avis & Témoignages</h2>
+            <p>La satisfaction de nos hôtes est notre plus belle récompense</p>
+        </div>
+
+        <div class="rating-summary">
+            <div class="big-score">4.6</div>
+            <div class="stars-gold">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Basé sur <strong>234 avis vérifiés</strong> sur Google Maps</p>
+        </div>
+
+        <div class="reviews-grid">
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar">CJ</div>
+                        <div class="author-info">
+                            <h4>Claudie JOSSE</h4>
+                            <span>Local Guide • 15 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-body">"Très bel endroit, décoration cosy, excellente cuisine. Nous avons passé un très bon moment. Le personnel est très accueillant."</p>
+                </div>
+                <div class="review-date">Visité en décembre 2025</div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar">KM</div>
+                        <div class="author-info">
+                            <h4>k M</h4>
+                            <span>Local Guide • 29 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-body">"Découvert par hasard pour notre dernière soirée, ce restaurant est aussi beau que bon ! Notre serveuse adorable, au petit soin, un menu élaboré et délicieux avec des produits de saison..."</p>
+                </div>
+                <div class="review-date">Visité en février</div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar">CD</div>
+                        <div class="author-info">
+                            <h4>Celine Deconinck</h4>
+                            <span>Local Guide • 62 avis</span>
+                        </div>
+                    </div>
+                    <div class="stars-gold" style="font-size: 0.9rem;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-body">"Très belle découverte, lieu décoré avec goût, cuisine raffinée et copieuse, notre serveuse était très gentille et super cocktails !"</p>
+                </div>
+                <div class="review-date">Visité en décembre 2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & HOURS SECTION -->
+    <section id="contact" class="info-contact">
+        <div class="section-header">
+            <p class="subtitle">Où nous trouver</p>
+            <h2>Informations & Horaires</h2>
+            <p>Venez nous rendre visite au cœur de Bozouls</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Contacts & Accès</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div>
+                        <h5>Adresse</h5>
+                        <p>40 Rte de Rodez, 12340 Bozouls<br><small style="color:var(--accent);">Plus Code: FP9H+RG Bozouls</small></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h5>Téléphone</h5>
+                        <p><a href="tel:0565445265" style="color:#fff; text-decoration:none;">05 65 44 52 65</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    <div>
+                        <h5>Services disponibles</h5>
+                        <div class="services-tags">
+                            <span class="tag active"><i class="fas fa-check"></i> Repas sur place</span>
+                            <span class="tag inactive"><i class="fas fa-times"></i> Vente à emporter</span>
+                            <span class="tag inactive"><i class="fas fa-times"></i> Livraison</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OpenStreetMap Interactive / Map Container -->
+                <div class="map-container">
+                    <iframe class="map-iframe" 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=2.7150%2C44.4650%2C2.7280%2C44.4750&amp;layer=mapnik&amp;marker=44.4700%2C2.7215"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h3><i class="far fa-clock"></i> Horaires d'Ouverture</h3>
+                <p style="color: #A39993; font-size: 0.9rem; margin-bottom: 1rem;">Service du déjeuner et pauses gourmandes</p>
+                
+                <table class="hours-table">
+                    <tr>
+                        <td>Lundi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Mardi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Mercredi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Jeudi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Vendredi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Samedi</td>
+                        <td>11:30 - 16:00</td>
+                    </tr>
+                    <tr class="today">
+                        <td>Dimanche (Aujourd'hui)</td>
+                        <td>Ouvert • Ferme à 16:00</td>
+                    </tr>
+                </table>
+
+                <div style="margin-top: 2rem; background: rgba(212, 163, 89, 0.1); padding: 1.2rem; border-radius: 8px; border-left: 3px solid var(--accent);">
+                    <h5 style="color: var(--accent); margin-bottom: 0.3rem;"><i class="fas fa-info-circle"></i> Peak Hours</h5>
+                    <p style="font-size: 0.85rem; color: #DDD;">Affluence maximale constatée entre 12:00 et 14:00 les dimanches et week-ends. Réservation conseillée !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Restaurant La Grange - 40 Rte de Rodez, 12340 Bozouls. Tous droits réservés.</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">Cuisine Aveyronnaise & Spécialités • 05 65 44 52 65</p>
+    </footer>
+
+    <!-- RESERVATION MODAL -->
+    <div class="modal" id="modal-reservation">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>Réserver une Table</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Restaurant La Grange - Bozouls</p>
+            
+            <form id="res-form" onsubmit="handleReservation(event)">
+                <div class="form-group">
+                    <label for="name">Nom Complet</label>
+                    <input type="text" id="name" required placeholder="Votre nom et prénom">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" required placeholder="06 12 34 56 78">
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Nombre de personnes</label>
+                        <select id="guests">
+                            <option value="1">1 Personne</option>
+                            <option value="2" selected>2 Personnes</option>
+                            <option value="3">3 Personnes</option>
+                            <option value="4">4 Personnes</option>
+                            <option value="5+">5 personnes et +</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Heure</label>
+                        <select id="time">
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Demandes particulières (optionnel)</label>
+                    <textarea id="notes" rows="2" placeholder="Table en terrasse, chaise haute..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; border: none; font-size: 1rem; padding: 0.9rem;">Confirmer la demande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = id('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Nav Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Menu Filter
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Controls
+        function openModal() {
+            document.getElementById('modal-reservation').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-reservation').classList.remove('active');
+        }
+
+        function handleReservation(e) {
+            e.preventDefault();
+            alert("Merci ! Votre demande de réservation au Restaurant La Grange a bien été envoyée. Nous vous contacterons rapidement par téléphone pour confirmer.");
+            closeModal();
+        }
+
+        // Helper
+        function id(elementId) {
+            return document.getElementById(elementId);
+        }
+
+        // Set default date input to today
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+    </script>
+</body>
+</html>
